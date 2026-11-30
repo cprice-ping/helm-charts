@@ -128,88 +128,57 @@
     {{- end -}}
 {{- end -}}
 
-{{/* Playing with Lookups */}}
-{{- define "facile.pfAdminHostnameLookup" -}}
-    {{ range $index, $val := ((lookup "extensions/v1beta1" "Ingress" .Release.Namespace ( include "facile.pfAdminServiceName" . )).spec.rules) }}
-            {{- print $val.host }}
-    {{- end -}}
-{{- end -}} {{/* */}}
-
-{{/* Playing with Merges for PingOne --> Postman URLs */}}
-{{- define "facile.addPingOneConfigs" -}}
-        {{- $merged := merge .Values.pingOne.services.licensed .Values.collections.useCases.pingOneServices -}}
-        {{- range $index, $val := $merged -}}
-            {{- if and $val.enabled $val.url -}}
-                {{ print "," $val.url }}
-            {{- end -}}
-        {{- end -}}
-        {{ print "," .Values.collections.useCases.pingOneServices.pf.url }}
-{{- end -}}
-
-{{/* Playing with Merges for PingOne --> Postman URLs  - Testing splitting out components in to separate collections*/}}
-{{- define "facile.addPingOneConfigURLs" -}}
-        {{- $pingOne := merge .Values.capabilities .Values.collections.capabilities -}}
-        {{ print .Values.collections.capabilities.pingOne.url }}
-        {{- range $index, $val := $pingOne -}}
-            {{- if and $val.enabled $val.url -}}
-                {{ print "," $val.url }}
-            {{- end -}}
-        {{- end -}}
-{{- end -}}
-
-{{- define "facile.addPingOneConfigNames" -}}
-        {{- $pingOne := merge .Values.capabilities .Values.collections.capabilities -}}
-        {{ print .Values.collections.capabilities.pingOne.name }}
-        {{- range $index, $val := $pingOne -}}
-            {{- if and $val.enabled $val.name -}}
-                {{ print ", " $val.name }}
-            {{- end -}}
-        {{- end -}}
-{{- end -}}
-
 {{- define "facile.addCapabilityURLs" -}}
-        {{- $pingOne := merge .Values.capabilities .Values.collections.capabilities -}}
-        {{ print .Values.collections.capabilities.pingOne.url }},
-        {{- if .Values.baseline.directory.enabled -}}
-            {{- printf .Values.collections.baseline.directory.url }}
+    {{- $urls := list ( .Values.collections.capabilities.pingOne.url ) -}}
+    {{- if .Values.baseline.directory.enabled -}}
+        {{- $urls = append $urls ( .Values.collections.baseline.directory.url ) -}}
+    {{- end -}}
+    {{- $pingOne := deepCopy ( merge ( deepCopy .Values.capabilities ) ( deepCopy .Values.collections.capabilities ) ) -}}
+    {{/* NOTE: merge gives precedence to the FIRST argument; capabilities (user-facing)
+         wins over collections (chart defaults) so overrides apply. */}}
+    {{- range $index, $val := $pingOne -}}
+        {{- if and $val.enabled $val.url -}}
+            {{- $urls = append $urls ( $val.url ) -}}
         {{- end -}}
-        {{- range $index, $val := $pingOne -}}
-            {{- if and $val.enabled $val.url -}}
-                {{ print "," $val.url }}
-            {{- end -}}
-        {{- end -}}
+    {{- end -}}
+    {{- join "," $urls -}}
 {{- end -}}
 
 {{- define "facile.addCapabilityNames" -}}
-        {{- $capabilities := merge .Values.capabilities .Values.collections.capabilities -}}
-        {{ print .Values.collections.capabilities.pingOne.name }},  
-        {{- if .Values.baseline.directory.enabled -}}
-            {{- print " " .Values.collections.baseline.directory.name }}
+    {{- $names := list ( .Values.collections.capabilities.pingOne.name ) -}}
+    {{- if .Values.baseline.directory.enabled -}}
+        {{- $names = append $names ( .Values.collections.baseline.directory.name ) -}}
+    {{- end -}}
+    {{- $capabilities := deepCopy ( merge ( deepCopy .Values.capabilities ) ( deepCopy .Values.collections.capabilities ) ) -}}
+    {{- range $index, $val := $capabilities -}}
+        {{- if and $val.enabled $val.name -}}
+            {{- $names = append $names ( $val.name ) -}}
         {{- end -}}
-        {{- range $index, $val := $capabilities -}}
-            {{- if and $val.enabled $val.name -}}
-                {{ print ", " $val.name }}
-            {{- end -}}
-        {{- end -}}
+    {{- end -}}
+    {{- join ", " $names -}}
 {{- end -}}
 
 
 {{/* Used to build the additional URLs passed into the job/pingconfig */}}
 {{- define "facile.useCaseUrls" -}}
-    {{- $useCaseURLs := merge .Values.collections.useCases .Values.useCases }}
+    {{- $urls := list -}}
+    {{- $useCaseURLs := deepCopy ( merge ( deepCopy .Values.useCases ) ( deepCopy .Values.collections.useCases ) ) -}}
     {{- range $key, $val := $useCaseURLs }}
         {{- if and $val.enabled $val.url }}
-            {{- print "," $val.url }}
+            {{- $urls = append $urls ( $val.url ) }}
         {{- end }}
     {{- end }}
+    {{- join "," $urls -}}
 {{- end }}
 
 {{/* Used to build the of the collections URLs passed into the job/pingconfig */}}
 {{- define "facile.useCaseNames" -}}
-    {{- $useCaseNames := merge .Values.collections.useCases .Values.useCases }}
+    {{- $names := list -}}
+    {{- $useCaseNames := deepCopy ( merge ( deepCopy .Values.useCases ) ( deepCopy .Values.collections.useCases ) ) -}}
     {{- range $key, $val := $useCaseNames }}
         {{- if and $val.enabled $val.name }}
-            {{- print $val.name ", " }}
+            {{- $names = append $names ( $val.name ) }}
         {{- end }}
     {{- end }}
+    {{- join ", " $names -}}
 {{- end }}

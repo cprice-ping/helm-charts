@@ -8,6 +8,14 @@ metadata:
     app.kubernetes.io/instance: {{ .Release.Name }}
     app.kubernetes.io/managed-by: {{ .Release.Service }}
   name: {{ .Release.Name }}-pingconfig
+  annotations:
+    # Run once at install: pingconfig wires up from bare-metal and assumes
+    # nothing exists before the collections fire. As a hook it never blocks
+    # helm upgrades (Jobs are immutable), and the completed Job stays for
+    # `kubectl logs`. Re-run manually with:
+    #   kubectl delete job <release>-pingconfig && helm upgrade <release> <chart> -f <values>
+    helm.sh/hook: post-install
+    helm.sh/hook-delete-policy: before-hook-creation
 spec:
   template:
     spec:
@@ -16,7 +24,9 @@ spec:
       containers:
       - env:
         - name: COLLECTIONS
-          value: {{ include "facile.addCapabilityURLs" . }}{{ include "facile.useCaseUrls" . }},{{ .Values.collections.baseline.riskDashboard.url }}
+          {{- /* Order matters: capabilities, then use cases, then the risk dashboard.
+                 `without ""` drops disabled groups so no empty entries reach pingconfigurator. */}}
+          value: {{ list (include "facile.addCapabilityURLs" .) (include "facile.useCaseUrls" .) (.Values.collections.baseline.riskDashboard.url) | compact | join "," | quote }}
         image: pricecs/pingconfigurator:latest
         imagePullPolicy: "Always"
         name: pingconfig

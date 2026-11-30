@@ -56,14 +56,21 @@ pingOne:
     pfLogonApp:
       id: "YourPFAdminAppId"
       secret: "YourPFAdminAppSecret"
-    psLogonApp:
-      id: "YourPAAdminAppId"
-      secret: "YourPAAdminAppSecret"
     pdLogonApp:
       id: "YourPDAdminAppId"
       secret: "YourPDAdminAppSecret"
+    # PingCentral logon app -- consumed by configmap-env-vars.yaml (PC_CLIENT_ID/SECRET)
+    pcLogonApp:
+      id: ""
+      secret: ""
   services:
     enabled: true
+  # PingOne LDAP Gateway -- deployed by deployment-p1gateway-ldap.yaml when
+  # usePingConfig.enabled is true. Set `enabled: false` to skip the deployment.
+  gateways:
+    ldap:
+      enabled: true
+      credential: ""
 ### End - PingOne
 
 capabilities:
@@ -125,7 +132,7 @@ useCases:
   verifyDemoEnv:
     enabled: false
   # Serve a Client ID Metadata Document (CIMD) from the facile-apps container
-  # The document is available at: http://<release-name>-facile-apps:3000/cimd/client-metadata.json
+  # The document is available at: https://<release-name>.<DOMAIN_NAME>/cimd.json
   # Use this URL as the client_id in PingFederate to demo dynamic client metadata resolution
   agentic:
     enabled: true
@@ -294,6 +301,9 @@ ping-devops:
                   requests:
                     storage: 4Gi
 
+# NOTE: The Postman collection keys below (PMAT-) must be created with
+# collection-only scope. Never place a workspace- or account-scoped Postman
+# key in this file -- these values ship in the published chart package.
 collections:
   useCases:
     paAsProxy:

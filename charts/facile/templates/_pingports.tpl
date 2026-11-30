@@ -25,7 +25,7 @@
     {{- print (index .Values "ping-devops").pingdataconsole.services.https.servicePort }} 
 {{- end }}
 
-{{/* PingDataConsole HTTPS */}}
+{{/* PingDataSync Admin (HTTPS) */}}
 {{- define "pingports.pdsAdminPort" -}}
     {{- print (index .Values "ping-devops").pingdatasync.services.https.servicePort }} 
 {{- end }}

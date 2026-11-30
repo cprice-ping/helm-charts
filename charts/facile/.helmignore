@@ -25,3 +25,5 @@
 test-values.yaml
 ping-sample-ciam*.tgz
 values-*
+# Repo-level helm index is generated at the repo root, not inside the chart
+index.yaml

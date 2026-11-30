@@ -1,6 +1,6 @@
 dependencies:
 - name: ping-devops
   repository: https://helm.pingidentity.com
-  version: 0.13.0
-digest: sha256:a1720218cb9a214388cb01d473c515eb8923cce8f4341abe89d22a13c5fa3655
-generated: "2026-07-09T14:11:28.734658-07:00"
+  version: 0.17.2
+digest: sha256:d5af785c37cf7fc1a4643d16c8897c44ade75cc66a3a2c311306417a1478d6fc
+generated: "2026-11-30T15:04:45.528483-08:00"
