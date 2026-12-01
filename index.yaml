@@ -3,7 +3,21 @@ entries:
   ping-facile:
   - apiVersion: v2
     appVersion: 0.17.2
-    created: "2026-12-01T07:26:39.585422-08:00"
+    created: "2026-12-01T08:57:46.867882-08:00"
+    dependencies:
+    - name: ping-devops
+      repository: https://helm.pingidentity.com
+      version: 0.17.2
+    description: A chart to deploy a CIAM config using Project Facile
+    digest: 8398b6802f3d6f6ef982cee75c24fc9f2d053dc9e7a8f35af1c790935096234d
+    name: ping-facile
+    type: application
+    urls:
+    - ping-facile-0.6.20.tgz
+    version: 0.6.20
+  - apiVersion: v2
+    appVersion: 0.17.2
+    created: "2026-12-01T08:57:46.863845-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -17,7 +31,7 @@ entries:
     version: 0.6.19
   - apiVersion: v2
     appVersion: 0.17.2
-    created: "2026-12-01T07:26:39.581526-08:00"
+    created: "2026-12-01T08:57:46.860058-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -31,7 +45,7 @@ entries:
     version: 0.6.18
   - apiVersion: v2
     appVersion: 0.17.2
-    created: "2026-12-01T07:26:39.577176-08:00"
+    created: "2026-12-01T08:57:46.855432-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -45,7 +59,7 @@ entries:
     version: 0.6.17
   - apiVersion: v2
     appVersion: 0.17.2
-    created: "2026-12-01T07:26:39.573627-08:00"
+    created: "2026-12-01T08:57:46.850841-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -59,7 +73,7 @@ entries:
     version: 0.6.16
   - apiVersion: v2
     appVersion: 0.13.0
-    created: "2026-12-01T07:26:39.569423-08:00"
+    created: "2026-12-01T08:57:46.846332-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -71,4 +85,4 @@ entries:
     urls:
     - ping-facile-0.6.15.tgz
     version: 0.6.15
-generated: "2026-12-01T07:26:39.564639-08:00"
+generated: "2026-12-01T08:57:46.84128-08:00"

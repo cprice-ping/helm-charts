@@ -197,4 +197,11 @@ spec:
             name: {{ .Release.Name }}-facile-apps
             port:
               number: 3000
+      - path: /facile-apps.css
+        pathType: Exact
+        backend:
+          service:
+            name: {{ .Release.Name }}-facile-apps
+            port:
+              number: 3000
 {{- end }}

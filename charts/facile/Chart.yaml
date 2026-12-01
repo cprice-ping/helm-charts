@@ -76,7 +76,8 @@ type: application
 # 0.6.17 - Adding read-only logs RBAC + dedicated SA for facile-apps (Pod Log Viewer)
 # 0.6.18 - Fix: serviceAccountName belongs on the pod spec, not the container (0.6.17 broke SSA)
 # 0.6.19 - Adding /logs ingress path for facile-apps (Pod Log Viewer)
-version: 0.6.19
+# 0.6.20 - Adding /facile-apps.css ingress path (Andon Board stylesheet)
+version: 0.6.20
 
 # This matches the version of `ping-devops` this chart depends on 
 appVersion: 0.17.2
