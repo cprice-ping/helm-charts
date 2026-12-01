@@ -190,4 +190,11 @@ spec:
             name: {{ .Release.Name }}-facile-apps
             port:
               number: 3000
+      - path: /logs
+        pathType: Prefix
+        backend:
+          service:
+            name: {{ .Release.Name }}-facile-apps
+            port:
+              number: 3000
 {{- end }}
