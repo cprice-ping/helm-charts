@@ -3,7 +3,21 @@ entries:
   ping-facile:
   - apiVersion: v2
     appVersion: 0.17.2
-    created: "2026-11-30T15:05:27.117494-08:00"
+    created: "2026-12-01T06:45:38.565771-08:00"
+    dependencies:
+    - name: ping-devops
+      repository: https://helm.pingidentity.com
+      version: 0.17.2
+    description: A chart to deploy a CIAM config using Project Facile
+    digest: 6adf0222d3ad4e4d092da6ad150fe5727731fdb64f6ccd258828ea65586e7b0a
+    name: ping-facile
+    type: application
+    urls:
+    - ping-facile-0.6.17.tgz
+    version: 0.6.17
+  - apiVersion: v2
+    appVersion: 0.17.2
+    created: "2026-12-01T06:45:38.561797-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -17,7 +31,7 @@ entries:
     version: 0.6.16
   - apiVersion: v2
     appVersion: 0.13.0
-    created: "2026-11-30T15:05:27.114308-08:00"
+    created: "2026-12-01T06:45:38.55803-08:00"
     dependencies:
     - name: ping-devops
       repository: https://helm.pingidentity.com
@@ -29,4 +43,4 @@ entries:
     urls:
     - ping-facile-0.6.15.tgz
     version: 0.6.15
-generated: "2026-11-30T15:05:27.109517-08:00"
+generated: "2026-12-01T06:45:38.553444-08:00"

@@ -1,0 +1,53 @@
+# Read-only RBAC for the facile-apps pod log viewer (/logs).
+#
+# The app authenticates to the Kubernetes API with its own ServiceAccount
+# token to list pods and read container logs in this release's namespace.
+# Nothing more: pods get/list + pods/log get.
+#
+# The dedicated ServiceAccount is set on the facile-apps Deployment
+# (serviceAccountName), so only that pod holds these permissions.
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}-facile-apps
+  labels:
+    app.kubernetes.io/name: {{ include "facile.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    helm.sh/chart: {{ include "facile.chart" . }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}-facile-apps-logs
+  labels:
+    app.kubernetes.io/name: {{ include "facile.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    helm.sh/chart: {{ include "facile.chart" . }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}-facile-apps-logs
+  labels:
+    app.kubernetes.io/name: {{ include "facile.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    helm.sh/chart: {{ include "facile.chart" . }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Release.Name }}-facile-apps
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ .Release.Name }}-facile-apps-logs
+  apiGroup: rbac.authorization.k8s.io
