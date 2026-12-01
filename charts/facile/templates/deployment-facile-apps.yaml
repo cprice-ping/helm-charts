@@ -30,7 +30,9 @@ spec:
               value: "false"
           {{- if .Values.useCases.agentic.enabled }}
           volumeMounts:
-            - mountPath: /home/nodejs/app/public/cimd.json
+            # App reads <workdir>/public/cimd.json; image WORKDIR is /app.
+            # Override facileApps.appDir if the image layout ever changes.
+            - mountPath: {{ (default "/app" ((default (dict) .Values.facileApps).appDir)) }}/public/cimd.json
               name: cimd
               subPath: client-metadata.json
           {{- end }}
